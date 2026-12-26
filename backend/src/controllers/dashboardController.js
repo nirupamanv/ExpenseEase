@@ -1,3 +1,4 @@
+import mongoose from "mongoose";
 import Transaction from "../models/Transaction.js";
 
 function monthStart(date) {
@@ -21,24 +22,25 @@ function sumForType(rows, type) {
 
 export async function getSummary(req, res, next) {
   try {
+    const userId = new mongoose.Types.ObjectId(req.userId);
     const now = new Date();
     const currentStart = monthStart(now);
     const currentEnd = nextMonthStart(now);
     const totals = await Transaction.aggregate([
-      { $match: { userId: req.userId } },
+      { $match: { userId } },
       { $group: { _id: "$type", totalMinor: { $sum: "$amountMinor" } } }
     ]);
     const currentExpense = await Transaction.aggregate([
       {
         $match: {
-          userId: req.userId,
+          userId,
           type: "expense",
           date: rangeQuery(currentStart, currentEnd)
         }
       },
       { $group: { _id: null, totalMinor: { $sum: "$amountMinor" } } }
     ]);
-    const recent = await Transaction.find({ userId: req.userId })
+    const recent = await Transaction.find({ userId })
       .sort({ date: -1, createdAt: -1 })
       .limit(6);
 
@@ -67,11 +69,12 @@ export async function getSummary(req, res, next) {
 
 export async function getAnalytics(req, res, next) {
   try {
+    const userId = new mongoose.Types.ObjectId(req.userId);
     const now = new Date();
     const start = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth() - 5, 1));
     const end = nextMonthStart(now);
     const monthly = await Transaction.aggregate([
-      { $match: { userId: req.userId, date: rangeQuery(start, end) } },
+      { $match: { userId, date: rangeQuery(start, end) } },
       {
         $group: {
           _id: {
@@ -87,7 +90,7 @@ export async function getAnalytics(req, res, next) {
     const categoryRows = await Transaction.aggregate([
       {
         $match: {
-          userId: req.userId,
+          userId,
           type: "expense",
           date: rangeQuery(monthStart(now), end)
         }
