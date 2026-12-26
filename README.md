@@ -131,16 +131,9 @@ Latest recorded results during development:
 - Frontend: production build succeeded. Vite emitted a non-blocking advisory that the main minified JavaScript chunk is approximately 693 kB, above its 500 kB guideline.
 - Atlas connection and `GET /api/health` were verified; registration/login/CRUD through a running browser were **not tested**.
 
-## Screenshots
 
-No application screenshots were captured during this development session. Add genuine screenshots here after configuring MongoDB, starting the app, and using it with non-sensitive sample data. Do not include real names, email addresses, or financial records.
 
-## Known limitations
 
-- No live Atlas integration, deployment, or browser end-to-end run was performed.
-- The main frontend bundle exceeds Vite's advisory chunk-size threshold; route-level code splitting can reduce the initial download.
-- Tests are focused backend unit-level checks; database persistence, cookie behavior across deployed origins, and complete UI flows need a configured environment for integration verification.
-- Production hosting, backups, rate limiting, and operational monitoring are outside this implementation.
 
 ## Code0 AI development experience
 
