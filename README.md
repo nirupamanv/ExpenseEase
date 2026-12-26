@@ -2,7 +2,7 @@
 
 ExpenseEase is a personal expense tracker built with the MERN stack. It helps people record income and expenses, see where their money goes, and set a monthly spending limit.
 
-> **Project status:** Core application code and local checks are in place. MongoDB Atlas connectivity and the API health endpoint have been verified; full browser-based user workflows have not been verified.
+
 
 ## Problem statement
 
