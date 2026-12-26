@@ -1,0 +1,14 @@
+import { Router } from "express";
+import { getCurrentUser, login, logout, register } from "../controllers/authController.js";
+import { requireAuth } from "../middleware/requireAuth.js";
+import { requireOrigin } from "../middleware/requireOrigin.js";
+
+const router = Router();
+
+router.post("/register", requireOrigin, register);
+router.post("/login", requireOrigin, login);
+router.post("/logout", requireOrigin, requireAuth, logout);
+router.get("/me", requireAuth, getCurrentUser);
+
+export default router;
+
