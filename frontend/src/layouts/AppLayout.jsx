@@ -17,8 +17,12 @@ export default function AppLayout() {
   async function handleLogout() {
     try {
       await logout();
-    } finally {
       navigate("/login", { replace: true });
+    } catch {
+      navigate("/login", {
+        replace: true,
+        state: { authMessage: "Signed out on this device, but the server could not confirm logout. Your session may remain active until it expires." }
+      });
     }
   }
 

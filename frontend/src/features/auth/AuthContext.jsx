@@ -28,8 +28,11 @@ export function AuthProvider({ children }) {
       setUser(data.user);
     },
     async logout() {
-      await api.post("/auth/logout");
-      setUser(null);
+      try {
+        await api.post("/auth/logout");
+      } finally {
+        setUser(null);
+      }
     }
   }), [user, loading]);
 

@@ -22,11 +22,24 @@ export function rupeesToMinorUnits(amount) {
     return null;
   }
   const parsed = Number(amount);
-  if (parsed <= 0 || !Number.isSafeInteger(Math.round(parsed * 100))) {
+  const minor = Math.round(parsed * 100);
+  if (parsed <= 0 || !Number.isSafeInteger(minor) ||
+      (typeof amount === "number" && minor / 100 !== parsed)) {
     return null;
   }
-  const minor = Math.round(parsed * 100);
   return minor > 0 && minor <= MAX_MINOR_UNITS ? minor : null;
+}
+
+function isValidCalendarDate(value) {
+  const match = /^(\d{4})-(\d{2})-(\d{2})(?:T.*)?$/.exec(value);
+  if (!match) return false;
+  const [, year, month, day] = match;
+  const parsed = new Date(value);
+  if (Number.isNaN(parsed.getTime())) return false;
+  const calendarDate = new Date(Date.UTC(Number(year), Number(month) - 1, Number(day)));
+  return calendarDate.getUTCFullYear() === Number(year) &&
+    calendarDate.getUTCMonth() === Number(month) - 1 &&
+    calendarDate.getUTCDate() === Number(day);
 }
 
 export function minorUnitsToRupees(amountMinor) {
@@ -51,11 +64,7 @@ export function validateTransaction(input) {
   if (rupeesToMinorUnits(input.amount) === null) {
     return "Amount must be greater than zero and have at most two decimal places.";
   }
-  if (typeof input.date !== "string" || !/^\d{4}-\d{2}-\d{2}(?:T.*)?$/.test(input.date)) {
-    return "Enter a valid transaction date.";
-  }
-  const date = new Date(input.date);
-  if (Number.isNaN(date.getTime())) {
+  if (typeof input.date !== "string" || !isValidCalendarDate(input.date)) {
     return "Enter a valid transaction date.";
   }
   return null;
