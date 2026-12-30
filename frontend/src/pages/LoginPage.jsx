@@ -1,13 +1,14 @@
 import { useState } from "react";
-import { Navigate } from "react-router-dom";
+import { Navigate, useLocation } from "react-router-dom";
 import { ArrowRight, BarChart3, ShieldCheck } from "lucide-react";
 import { useAuth } from "../features/auth/AuthContext.jsx";
 
 export default function LoginPage() {
   const { user, loading, login, register } = useAuth();
+  const location = useLocation();
   const [mode, setMode] = useState("login");
   const [form, setForm] = useState({ name: "", email: "", password: "" });
-  const [error, setError] = useState("");
+  const [error, setError] = useState(location.state?.authMessage || "");
   const [busy, setBusy] = useState(false);
   if (!loading && user) return <Navigate to="/" replace />;
 
